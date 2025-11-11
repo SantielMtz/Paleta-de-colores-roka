@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paleta de Colores - Look & Feel</title>
+    <style>
+        :root {
+            --color-2: #A82626;
+            --color-3: #F7FCF9;
+            --color-4: #494F4F;
+            --color-5: #858988;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-3);
+            color: var(--color-4);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-bottom: 2px solid var(--color-5);
+        }
+
+        h1 {
+            color: var(--color-2);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--color-4);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .palette-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: var(--color-2);
+            border-bottom: 1px solid var(--color-5);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .color-card {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .color-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .color-sample {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .color-info {
+            padding: 15px;
+            background-color: white;
+        }
+
+        .color-hex {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .color-desc {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: var(--color-5);
+        }
+
+        .color-2 { background-color: var(--color-2); color: white; }
+        .color-3 { background-color: var(--color-3); color: var(--color-4); border: 1px solid #e0e0e0; }
+        .color-4 { background-color: var(--color-4); color: white; }
+        .color-5 { background-color: var(--color-5); color: white; }
+
+        .look-feel-demo {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .demo-header {
+            background-color: var(--color-4);
+            color: white;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 20px;
+        }
+
+        .demo-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .demo-card {
+            border: 1px solid var(--color-5);
+            border-radius: 8px;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .demo-card:hover {
+            border-color: var(--color-2);
+            box-shadow: 0 5px 15px rgba(168, 38, 38, 0.1);
+        }
+
+        .demo-card h3 {
+            color: var(--color-2);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--color-5);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #8c1f1f;
+        }
+
+        .btn-secondary {
+            background-color: var(--color-5);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #727876;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--color-2);
+            color: var(--color-2);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-2);
+            color: white;
+        }
+
+        .typography-demo {
+            margin-top: 30px;
+        }
+
+        .typography-demo h1, .typography-demo h2, .typography-demo h3 {
+            color: var(--color-4);
+            margin-bottom: 10px;
+        }
+
+        .typography-demo p {
+            margin-bottom: 15px;
+            color: var(--color-4);
+        }
+
+        .typography-demo .highlight {
+            color: var(--color-2);
+            font-weight: bold;
+        }
+
+        .copy-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--color-4);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .copy-message.show {
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid var(--color-5);
+            color: var(--color-5);
+        }
+
+        @media (max-width: 768px) {
+            .demo-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .color-card {
+                width: 150px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Paleta de Colores - Look & Feel</h1>
+            <p class="subtitle">Una demostración visual de tu paleta de colores y su aplicación en diseño</p>
+        </header>
+
+        <section class="palette-section">
+            <h2 class="section-title">Paleta de Colores</h2>
+            <div class="color-palette">
+                <div class="color-card" data-color="color-2">
+                    <div class="color-sample color-2">#A82626</div>
+                    <div class="color-info">
+                        <div class="color-hex">#A82626</div>
+                        <div class="color-desc">Color principal, acentos, botones importantes</div>
+                    </div>
+                </div>
+                <div class="color-card" data-color="color-3">
+                    <div class="color-sample color-3">#F7FCF9</div>
+                    <div class="color-info">
+                        <div class="color-hex">#F7FCF9</div>
+                        <div class="color-desc">Fondo principal, espacios en blanco</div>
+                    </div>
+                </div>
+                <div class="color-card" data-color="color-4">
+                    <div class="color-sample color-4">#494F4F</div>
+                    <div class="color-info">
+                        <div class="color-hex">#494F4F</div>
+                        <div class="color-desc">Texto principal, encabezados</div>
+                    </div>
+                </div>
+                <div class="color-card" data-color="color-5">
+                    <div class="color-sample color-5">#858988</div>
+                    <div class="color-info">
+                        <div class="color-hex">#858988</div>
+                        <div class="color-desc">Texto secundario, bordes, elementos inactivos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="palette-section">
+            <h2 class="section-title">Look & Feel en Acción</h2>
+            <div class="look-feel-demo">
+                <div class="demo-header">
+                    <h2>Ejemplo de Aplicación</h2>
+                    <p>Demostración de cómo se vería tu paleta en un diseño real</p>
+                </div>
+                
+                <div class="demo-content">
+                    <div class="demo-card">
+                        <h3>Elementos de Interfaz</h3>
+                        <p>Botones con diferentes estilos y estados:</p>
+                        <div class="button-group">
+                            <button class="btn btn-primary">Botón Principal</button>
+                            <button class="btn btn-secondary">Botón Secundario</button>
+                            <button class="btn btn-outline">Botón Outline</button>
+                        </div>
+                        
+                        <p style="margin-top: 20px;">Tarjetas de contenido:</p>
+                        <div style="background-color: var(--color-3); padding: 15px; border-radius: 5px; margin-top: 10px;">
+                            <h4 style="color: var(--color-2); margin-bottom: 10px;">Tarjeta de ejemplo</h4>
+                            <p style="color: var(--color-4);">Este es un ejemplo de cómo se vería una tarjeta de contenido con tu paleta de colores.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-card">
+                        <h3>Tipografía y Jerarquía</h3>
+                        <div class="typography-demo">
+                            <h1>Encabezado Principal</h1>
+                            <h2>Encabezado Secundario</h2>
+                            <h3>Encabezado Terciario</h3>
+                            <p>Este es un párrafo de ejemplo que muestra cómo se vería el texto principal con esta paleta de colores. El contraste entre el texto y el fondo es adecuado para una lectura cómoda.</p>
+                            <p>Texto secundario: <span class="highlight">elementos destacados</span> y texto normal se integran armoniosamente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="palette-section">
+            <h2 class="section-title">Guía de Uso</h2>
+            <div class="look-feel-demo">
+                <h3>Recomendaciones de Aplicación</h3>
+                <div class="demo-content">
+                    <div>
+                        <h4>Color #A82626</h4>
+                        <ul>
+                            <li>Botones de acción principal</li>
+                            <li>Enlaces importantes</li>
+                            <li>Elementos que requieren atención</li>
+                            <li>Iconos de estado crítico</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Color #F7FCF9</h4>
+                        <ul>
+                            <li>Fondo de páginas y secciones</li>
+                            <li>Espacios en blanco para respiro visual</li>
+                            <li>Fondos de tarjetas y contenedores</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Color #494F4F</h4>
+                        <ul>
+                            <li>Texto principal y encabezados</li>
+                            <li>Iconos principales</li>
+                            <li>Elementos de navegación</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Color #858988</h4>
+                        <ul>
+                            <li>Texto secundario y descripciones</li>
+                            <li>Bordes y separadores</li>
+                            <li>Elementos deshabilitados</li>
+                            <li>Iconos secundarios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Paleta de colores personalizada - Look & Feel</p>
+        </footer>
+    </div>
+
+    <div class="copy-message" id="copyMessage">¡Color copiado al portapapeles!</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const colorCards = document.querySelectorAll('.color-card');
+            const copyMessage = document.getElementById('copyMessage');
+            
+            colorCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const colorHex = this.querySelector('.color-hex').textContent;
+                    copyToClipboard(colorHex);
+                    
+                    // Mostrar mensaje de confirmación
+                    copyMessage.classList.add('show');
+                    setTimeout(() => {
+                        copyMessage.classList.remove('show');
+                    }, 2000);
+                });
+            });
+            
+            function copyToClipboard(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+        });
+    </script>
+</body>
+</html>
